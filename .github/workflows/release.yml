@@ -1,0 +1,37 @@
+name: Publish signed Android installer
+on:
+  push:
+    branches: [main]
+    paths: ['release/version.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble and verify the signed package
+        run: |
+          set -euo pipefail
+          if [[ -f release/PlainReels.apk ]]; then
+            cp release/PlainReels.apk PlainReels.apk
+          else
+            cat release/parts/part-* > PlainReels.apk
+          fi
+          sha256sum --check release/SHA256SUMS
+          tools="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          "$tools" verify --print-certs PlainReels.apk | tee cert.txt
+          grep -Fx 'Signer #1 certificate SHA-256 digest: b0d2e98c4c7e8ab34573808cefd1d3eb9091ec143b0b76359758813262740fd1' cert.txt
+      - name: Publish APK and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(cat release/version.txt)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-preview\.[0-9]+)?$ ]]
+          gh release create "v$version" PlainReels.apk release/SHA256SUMS \
+            --target "$GITHUB_SHA" --latest --title "PlainReels $version" --notes-file release/notes.md

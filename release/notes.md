@@ -1,10 +1,11 @@
-**Preview 5** · Android 9 or later · ARM64
+**Preview 6** · Android 9 or later · ARM64
 
-Download **PlainReels.apk** below. You can install this update over Preview 4 and keep your saved pages.
+Download **PlainReels.apk** and install it over your existing copy to keep your saved pages and bookmarks.
 
-- Play an interleaved mix of clips from saved pages.
-- Bookmark clips in Saved Reels, including your previous favourites.
-- Share a public Reel link with or without the Android installer link.
-- Save supported videos to Downloads on Android 10 and later.
+### Instagram Reels
 
-PlainReels adds no adverts. Public video availability varies by service, region and network. Some clips may contain creator promotions. Only download videos you have permission to keep.
+- Public Instagram profiles can now load additional batches of up to 12 Reels as you swipe.
+- Existing links are kept and duplicates are skipped. A **+** next to the count indicates more clips may be available.
+- If a saved Instagram page previously showed only six clips, tap the page once to refresh it.
+
+Availability depends on what Instagram returns without signing in. If only a short preview is available, the app will let you know.

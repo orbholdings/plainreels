@@ -2,11 +2,13 @@
 
 A simple player for public Reels and videos on your phone. Mix posts from saved creators, bookmark a Reel for later, or share a public link. No account is required. PlainReels adds no adverts. Promotions within videos may remain.
 
-## Install Preview 5
+## Install Preview 6
 
 [Download PlainReels.apk](https://github.com/orbholdings/plainreels/releases/latest/download/PlainReels.apk) · Android 9 or later · ARM64
 
 Open the APK on your phone and follow Android’s prompts. If you already have a previous PlainReels preview, install this update over it to keep your saved pages and bookmarks.
+
+**New in Preview 6** — Instagram profiles can now load more public Reels as you swipe. Tap an existing Instagram page once after updating to refresh its list. A **+** beside the count means more clips may be available.
 
 ## Get started
 
